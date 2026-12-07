@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>TinyCart</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+  <main>
+    <h1>TinyCart</h1>
+    <ul id="items"></ul>
+    <p>Subtotal: <strong id="subtotal">…</strong></p>
+    <form id="coupon-form">
+      <label for="coupon">Coupon</label>
+      <input id="coupon" name="coupon" autocomplete="off">
+      <button type="submit">Apply</button>
+    </form>
+    <p>Total: <strong id="total" data-testid="total">…</strong></p>
+    <p id="message" role="status"></p>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

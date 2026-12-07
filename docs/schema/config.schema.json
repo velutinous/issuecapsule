@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velutinous.github.io/issuecapsule/schema/config.schema.json",
+  "title": "issuecapsule.config.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string" },
+    "steps": { "type": "array", "items": { "type": "string" } },
+    "expected": { "type": "string" },
+    "actual": { "type": "string" },
+    "test": {
+      "type": "object",
+      "properties": {
+        "command": { "type": "array", "items": { "type": "string" }, "minItems": 1, "description": "argv; no shell. Default: npx playwright test" },
+        "spec": { "type": ["string", "null"] },
+        "project": { "type": ["string", "null"], "description": "Playwright project name" },
+        "timeoutMs": { "type": "integer", "minimum": 1000, "maximum": 3600000 },
+        "passEnv": { "type": "array", "items": { "type": "string" }, "description": "Environment variable names passed to the local test run (never recorded)" }
+      }
+    },
+    "files": {
+      "type": "object",
+      "properties": {
+        "include": { "type": "array", "items": { "type": "string" } },
+        "exclude": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "screenshots": { "type": "boolean" },
+        "console": { "type": "boolean" },
+        "network": { "type": "boolean" },
+        "maskFillValues": { "type": "boolean" },
+        "headerValues": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "redact": {
+      "type": "object",
+      "properties": {
+        "env": { "type": "array", "items": { "type": "string" } },
+        "literals": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "maxFileBytes": { "type": "integer", "minimum": 1 },
+        "maxTotalBytes": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

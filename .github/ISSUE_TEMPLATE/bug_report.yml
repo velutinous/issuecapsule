@@ -1,0 +1,26 @@
+name: Bug report
+description: Something in IssueCapsule does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not attach capsules that contain private code or data. If you can, attach an
+        **evidence-only** capsule (`issuecapsule pack --kind evidence`) and review it first.
+        Security problems: see SECURITY.md instead of opening an issue.
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: Command you ran and the output. }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What you expected }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: IssueCapsule version, placeholder: issuecapsule --version }
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes: { label: Environment, placeholder: "OS, Node version, @playwright/test version, Docker version" }
+    validations: { required: true }

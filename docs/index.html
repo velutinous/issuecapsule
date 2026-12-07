@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>IssueCapsule: reviewable, reproducible Playwright failures</title>
+<style>
+body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:860px;margin:0 auto;padding:40px 24px;color:#16181d;background:#fafbfc}
+h1{font-size:34px;margin:0 0 8px}p.lead{font-size:19px;color:#454b57;margin-top:0}
+a{color:#3b5bfd}.btns a{display:inline-block;margin:6px 10px 6px 0;padding:10px 16px;border-radius:8px;background:#3b5bfd;color:#fff;text-decoration:none;font-weight:600}.btns a.alt{background:#fff;color:#16181d;border:1px solid #d9dde4}
+img{max-width:100%;border:1px solid #e1e4ea;border-radius:10px}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:14px}pre{background:#0f1117;color:#e6e8ee;padding:14px 16px;border-radius:8px;overflow:auto}
+.note{background:#fff6e0;color:#7a4e00;padding:10px 14px;border-radius:8px}
+</style>
+</head>
+<body>
+<h1>IssueCapsule</h1>
+<p class="lead">Turn a failing Playwright test into a reviewed, redacted capsule that someone else can inspect safely and re-run in a no-network container.</p>
+<div class="btns"><a href="https://github.com/velutinous/issuecapsule">Source on GitHub</a><a class="alt" href="demo/">Open the example capsule</a><a class="alt" href="https://github.com/velutinous/issuecapsule/releases">Releases</a></div>
+<p class="note">This site is static documentation. The <a href="demo/">example capsule page</a> is a read-only rendering produced by <code>issuecapsule export-html</code>; IssueCapsule itself is a local command-line tool and nothing runs on this site.</p>
+<p><img src="images/viewer-overview.png" alt="The capsule viewer showing the TinyCart failure, environment and verified minimisation"></p>
+<pre>npm install -g https://github.com/velutinous/issuecapsule/releases/download/v0.1.0-beta.1/issuecapsule-0.1.0-beta.1.tgz
+issuecapsule init   --project . --spec tests/bug.spec.ts
+issuecapsule record --project .
+issuecapsule review --project .
+issuecapsule pack   --project .</pre>
+<p>Read the <a href="https://github.com/velutinous/issuecapsule#readme">README</a>, the <a href="https://github.com/velutinous/issuecapsule/blob/main/docs/SECURITY-MODEL.md">security model</a> and the <a href="https://github.com/velutinous/issuecapsule/blob/main/docs/DEMO.md">demo walkthrough</a>. Config schema: <a href="schema/config.schema.json">schema/config.schema.json</a>.</p>
+</body>
+</html>

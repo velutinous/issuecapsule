@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, node: 22 }
+          - { os: ubuntu-latest, node: 24 }
+          - { os: macos-latest, node: 22 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Lint
+        run: npm run lint
+      - name: Install the demo app and Chromium
+        run: |
+          npm ci --prefix examples/tinycart --no-audit --no-fund
+          cd examples/tinycart && npx playwright install --with-deps chromium
+      - name: Unit and end-to-end tests (no Docker)
+        run: npm test
+
+  docker-e2e:
+    name: Docker reproduction and minimisation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the demo app and Chromium
+        run: |
+          npm ci --prefix examples/tinycart --no-audit --no-fund
+          cd examples/tinycart && npx playwright install --with-deps chromium
+      - name: End-to-end tests with Docker
+        env:
+          ISSUECAPSULE_DOCKER_TESTS: '1'
+        run: node --test test/e2e.test.js
+
+  make-capsule:
+    name: Demo, step 1 - record and pack a capsule
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the CLI package
+        run: npm pack
+      - name: Record the TinyCart bug and pack it
+        run: |
+          npm ci --prefix examples/tinycart --no-audit --no-fund
+          cd examples/tinycart
+          npx playwright install --with-deps chromium
+          node ../../bin/issuecapsule.js record --project .
+          node ../../bin/issuecapsule.js pack --project . --redact-files --out "$GITHUB_WORKSPACE/tinycart.capsule.tgz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-capsule
+          path: |
+            tinycart.capsule.tgz
+            issuecapsule-*.tgz
+          retention-days: 14
+
+  reproduce-clean:
+    name: Demo, step 2 - reproduce on a clean runner
+    needs: make-capsule
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # No checkout: this runner only has the capsule and the packaged CLI.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: demo-capsule
+      - name: Install IssueCapsule from the packed tarball
+        run: npm install -g ./issuecapsule-*.tgz
+      - name: Validate and inspect (runs nothing)
+        run: |
+          issuecapsule validate tinycart.capsule.tgz
+          issuecapsule inspect tinycart.capsule.tgz
+      - name: Reproduce in Docker
+        run: issuecapsule run tinycart.capsule.tgz --yes --out repro
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-reproduction
+          path: repro/
+          retention-days: 14

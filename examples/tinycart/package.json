@@ -1,0 +1,9 @@
+{
+  "name": "tinycart-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Synthetic demo app with a deliberate coupon bug, used to demonstrate IssueCapsule.",
+  "scripts": { "start": "node server.js", "test:e2e": "playwright test" },
+  "devDependencies": { "@playwright/test": "1.63.0" }
+}

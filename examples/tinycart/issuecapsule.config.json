@@ -1,0 +1,30 @@
+{
+  "$schema": "https://velutinous.github.io/issuecapsule/schema/config.schema.json",
+  "title": "SAVE10 coupon makes the cart total NaN",
+  "steps": [
+    "Open the cart (subtotal £50.00)",
+    "Type save10 into Coupon",
+    "Press Apply"
+  ],
+  "expected": "Total drops to £45.00",
+  "actual": "Total shows £NaN and the console logs a NaN error",
+  "test": {
+    "command": ["npx", "playwright", "test"],
+    "spec": "tests/coupon.spec.js",
+    "project": "chromium",
+    "timeoutMs": 180000
+  },
+  "files": {
+    "include": [
+      "package.json",
+      "package-lock.json",
+      "playwright.config.js",
+      "server.js",
+      "public/**",
+      "tests/coupon.spec.js",
+      "README.md",
+      ".env"
+    ]
+  },
+  "evidence": { "screenshots": true, "console": true, "network": true }
+}

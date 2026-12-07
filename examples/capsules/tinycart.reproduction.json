@@ -1,0 +1,91 @@
+{
+  "verdict": "reproduced",
+  "comparison": {
+    "verdict": "reproduced",
+    "reason": "same test failed with the same normalised error"
+  },
+  "image": "mcr.microsoft.com/playwright:v1.63.0-noble",
+  "imageDigest": "mcr.microsoft.com/playwright@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27",
+  "dockerVersion": "29.9.3",
+  "phases": [
+    {
+      "name": "install",
+      "exitCode": 0,
+      "durationMs": 1315,
+      "timedOut": false
+    },
+    {
+      "name": "test",
+      "exitCode": 1,
+      "durationMs": 4656,
+      "timedOut": false
+    }
+  ],
+  "environmentDifferences": [
+    "Node v22.23.5 when recorded, v24.20.0 in the container"
+  ],
+  "outcome": {
+    "status": "failed",
+    "playwrightVersion": "1.63.0",
+    "tests": [
+      {
+        "title": "SAVE10 coupon takes 10% off the cart total",
+        "file": "coupon.spec.js",
+        "line": 3,
+        "project": "chromium",
+        "status": "failed",
+        "durationMs": 2404,
+        "error": "Error: expect(locator).toHaveText(expected) failed\nLocator:  getByTestId('total')\nExpected: \"£45.00\"\nReceived: \"£NaN\"",
+        "signature": "3456255d5af0f096",
+        "attachments": [
+          {
+            "name": "error-context",
+            "contentType": "text/markdown",
+            "path": null
+          },
+          {
+            "name": "trace",
+            "contentType": "application/zip",
+            "path": null
+          }
+        ]
+      }
+    ],
+    "primary": {
+      "title": "SAVE10 coupon takes 10% off the cart total",
+      "file": "coupon.spec.js",
+      "line": 3,
+      "project": "chromium",
+      "status": "failed",
+      "durationMs": 2404,
+      "error": "Error: expect(locator).toHaveText(expected) failed\nLocator:  getByTestId('total')\nExpected: \"£45.00\"\nReceived: \"£NaN\"",
+      "signature": "3456255d5af0f096",
+      "attachments": [
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "path": null
+        },
+        {
+          "name": "trace",
+          "contentType": "application/zip",
+          "path": null
+        }
+      ]
+    },
+    "errors": []
+  },
+  "evidence": {
+    "counts": {
+      "console": 4,
+      "consoleErrors": 3,
+      "pageErrors": 0,
+      "network": 7,
+      "failedRequests": 2,
+      "steps": 6
+    },
+    "dir": "evidence"
+  },
+  "finishedAt": "2026-12-07T02:29:55.594Z",
+  "capsuleSha256": "4213b0c6fc731d45fedc2cb74b2d52389591842e54face5270304128122af3a2"
+}

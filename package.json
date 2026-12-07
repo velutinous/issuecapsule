@@ -1,0 +1,24 @@
+{
+  "name": "issuecapsule",
+  "version": "0.1.0-beta.1",
+  "description": "Package a failing Playwright test into a reviewed, redacted, shareable capsule, and reproduce it in a no-network container.",
+  "type": "module",
+  "bin": { "issuecapsule": "bin/issuecapsule.js" },
+  "exports": { ".": "./src/index.js", "./package.json": "./package.json" },
+  "files": ["bin/", "src/", "ui/", "schema/", "README.md", "LICENSE", "NOTICE.md", "CHANGELOG.md", "SECURITY.md", "docs/ARCHITECTURE.md", "docs/SECURITY-MODEL.md", "docs/CAPSULE-FORMAT.md"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "test:unit": "node --test \"test/*.test.js\"",
+    "test:docker": "ISSUECAPSULE_DOCKER_TESTS=1 node --test test/e2e.test.js",
+    "lint": "node scripts/lint.mjs",
+    "demo:setup": "npm ci --prefix examples/tinycart && npx --prefix examples/tinycart playwright install chromium",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "keywords": ["playwright", "bug-report", "reproduction", "redaction", "debugging", "testing", "cli"],
+  "repository": { "type": "git", "url": "git+https://github.com/velutinous/issuecapsule.git" },
+  "homepage": "https://github.com/velutinous/issuecapsule#readme",
+  "bugs": "https://github.com/velutinous/issuecapsule/issues",
+  "license": "MIT",
+  "author": "velutinous"
+}
